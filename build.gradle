@@ -1,0 +1,81 @@
+plugins {
+    id "net.fabricmc.fabric-loom" version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+loom {
+    accessWidenerPath = file("src/main/resources/sliceanddice.classtweaker")
+}
+
+repositories {
+    maven { url = "https://api.modrinth.com/maven" }
+    maven { url = "https://maven.fabricmc.net/" }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "maven.modrinth:create-fly:${project.create_fly_version}"
+    // Optional at runtime: the mod loads without either of them
+    compileOnly "maven.modrinth:farmers-delight-refabricated:${project.farmers_version}"
+    runtimeOnly "maven.modrinth:farmers-delight-refabricated:${project.farmers_version}"
+    compileOnly "maven.modrinth:jei:E9rh5OqA"
+    runtimeOnly "maven.modrinth:jei:E9rh5OqA"
+    runtimeOnly "maven.modrinth:mezzconfig:OHxIqd3B"
+}
+
+// The original art is All Rights Reserved. It is read from the upstream clone at build time
+// and is never copied into this source tree, so it cannot be committed by accident.
+def upstreamAssets = file("../SliceAndDice-upstream/neoforge/src/main/resources/assets")
+
+processResources {
+    def version = project.version
+    inputs.property "version", version
+    filesMatching("fabric.mod.json") { expand "version": version }
+    from(upstreamAssets) {
+        into "assets"
+        exclude "**/*.xcf", "sliceanddice/ponder/**", "sliceanddice/models/item/fertilizer_bucket.json"
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 25 }
+
+tasks.named('jar') { from 'LICENSE.md' }
+
+tasks.register('printCp') {
+    doLast { println "CP=" + sourceSets.main.compileClasspath.asPath }
+}
+
+// In-game checks on a headless GameTest server. Not part of the jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+loom {
+    mods {
+        sliceanddice { sourceSet sourceSets.main }
+        sliceanddicetest { sourceSet sourceSets.gametest }
+    }
+    runs {
+        gametest {
+            server()
+            source sourceSets.gametest
+            vmArg "-Dfabric-api.gametest"
+            runDir "build/gametest"
+        }
+        clientGametest {
+            client()
+            source sourceSets.gametest
+            vmArg "-Dfabric.client.gametest"
+            vmArg "-Dfabric.debug.disableModShuffle=true"
+            runDir "build/clientgametest"
+        }
+    }
+}

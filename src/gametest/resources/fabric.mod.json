@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "sliceanddicetest",
+  "version": "1",
+  "entrypoints": { "fabric-gametest": ["com.possible_triangle.sliceanddice.test.SliceAndDiceTests"],
+    "fabric-client-gametest": ["com.possible_triangle.sliceanddice.test.SliceAndDiceClientTest"] }
+}

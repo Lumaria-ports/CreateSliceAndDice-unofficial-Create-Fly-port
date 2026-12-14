@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "sliceanddice",
+  "version": "${version}",
+  "name": "Create Slice & Dice (unofficial Create Fly port)",
+  "description": "Making automation for Farmer's Delight more sensible. Unofficial 26.3 Fabric port, made with AI.",
+  "authors": ["PssbleTrngle"],
+  "license": "MIT (code); original assets All Rights Reserved",
+  "icon": "assets/sliceanddice/icon.png",
+  "environment": "*",
+  "accessWidener": "sliceanddice.classtweaker",
+  "entrypoints": {
+    "main": ["com.possible_triangle.sliceanddice.SliceAndDice"],
+    "client": ["com.possible_triangle.sliceanddice.client.SliceAndDiceClient"],
+    "jei_mod_plugin": ["com.possible_triangle.sliceanddice.client.jei.SliceAndDiceJei"]
+  },
+  "mixins": ["sliceanddice.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.3- <26.4-",
+    "fabric-api": "*",
+    "create": ">=6.0.9-3 <6.1.0"
+  },
+  "suggests": {
+    "farmersdelight": "*"
+  }
+}

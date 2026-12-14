@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.possible_triangle.sliceanddice.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "FluidTransportBehaviourMixin",
+    "HarvesterMovementBehaviourMixin",
+    "HolderReferenceInvoker",
+    "PressingBehaviourMixin",
+    "RecipeManagerAccessor",
+    "ReloadableServerResourcesMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

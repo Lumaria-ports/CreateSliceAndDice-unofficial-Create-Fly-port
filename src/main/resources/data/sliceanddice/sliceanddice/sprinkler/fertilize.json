@@ -1,0 +1,6 @@
+{
+  "action": {
+    "type": "sliceanddice:fertilizer"
+  },
+  "fluid": "#sliceanddice:fertilizer"
+}

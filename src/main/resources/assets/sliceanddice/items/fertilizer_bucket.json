@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "sliceanddice:item/liquid_fertilizer_bucket",
+    "tints": [{ "type": "minecraft:constant", "value": -6567040 }]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "action": {
+    "type": "sliceanddice:potion"
+  },
+  "fluid": "create:potion"
+}
