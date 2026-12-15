@@ -1,3 +1,18 @@
+> [!IMPORTANT]
+> **This is an unofficial Minecraft 26.3 (Fabric / Create Fly) port, made with AI.**
+> The porting work was done by **AI**, directed by the owner of this repository. Treat the code as AI-written: it has not
+> had a line-by-line human review.
+>
+> It is not made or endorsed by the original author. Please report problems with this port here, not to them.
+>
+> - **Started from:** [PssbleTrngle/SliceAndDice](https://github.com/PssbleTrngle/SliceAndDice) 4.3.4 (NeoForge 1.21.1)
+> - **Changes:** rewritten in Java for Fabric 26.3 and Create Fly; some mod support and Ponder left out
+> - **Testing:** automated server and client tests; not yet played by a person
+> - **Art:** the original mod's, read from a clone of it at build time (All Rights Reserved).
+> - **License:** MIT for code, as before. The original art is All Rights Reserved and is not in this repository: do not share a
+>   built jar without the author's permission
+> - **Modified:** December 2026
+
 # Create Slice & Dice, unofficial port to Create Fly (Minecraft 26.3, Fabric)
 
 A port of [PssbleTrngle's Create Slice & Dice](https://github.com/PssbleTrngle/SliceAndDice)
